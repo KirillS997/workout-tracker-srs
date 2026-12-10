@@ -1,0 +1,12 @@
+{
+	"name": "WorkoutTracker Mock",
+	"values": [
+		{
+			"key": "base_url",
+			"value": "https://your-mock-id.mock.pstmn.io",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment"
+}
