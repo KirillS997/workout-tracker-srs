@@ -2,7 +2,7 @@
 
 [![CI - Code Validation](https://github.com/KirillS997/workout-tracker-srs/actions/workflows/ci.yml/badge.svg)](https://github.com/KirillS997/workout-tracker-srs/actions/workflows/ci.yml)
 
-Техническое задание, план проекта, прототип, проект базы данных и модели поведения приложения «Трекер тренировок»: планирование тренировок, учёт подходов, повторений и весов.
+Техническое задание, план проекта, прототип, проект базы данных, модели поведения и тесты API приложения «Трекер тренировок»: планирование тренировок, учёт подходов, повторений и весов.
 
 ## Приложение
 
@@ -33,6 +33,8 @@
 | `docs/database/` | Анализ предметной области и ER-диаграмма |
 | `docs/use_case/` | Use Case диаграмма |
 | `docs/behavior/` | Диаграммы последовательности и их описание |
+| `postman/` | Коллекция и окружение Postman для тестирования API |
+| `docs/api/` | Документация API |
 
 ## База данных
 
@@ -68,6 +70,20 @@
 
 Диаграммы последовательности описывают целевую архитектуру с сервером и базой данных. Прототип версии 1.0.0 работает целиком в браузере.
 
+## Тестирование API
+
+API приложения описано и проверено в Postman. Сервера у прототипа пока нет, поэтому запросы отправляются на mock-сервер Postman, который возвращает сохранённые примеры ответов. Подробное описание — в [`docs/api/README.md`](docs/api/README.md).
+
+Адрес mock-сервера: `https://cdac05ed-2be4-491e-8db9-9a7f33283ab7.mock.pstmn.io` (пример запроса: [/workouts?status=planned](https://cdac05ed-2be4-491e-8db9-9a7f33283ab7.mock.pstmn.io/workouts?status=planned)).
+
+| Что | Где |
+|---|---|
+| Коллекция: 3 папки, 6 запросов, 15 примеров ответов, тесты | [`postman/WorkoutTracker_API_Collection.json`](postman/WorkoutTracker_API_Collection.json) |
+| Окружение с переменной `base_url` | [`postman/WorkoutTracker_Mock_Environment.json`](postman/WorkoutTracker_Mock_Environment.json) |
+| Документация API | [`docs/api/README.md`](docs/api/README.md) |
+
+Как проверить: в Postman нажмите **Import**, выберите оба файла из папки `postman/`, выберите окружение **WorkoutTracker Mock** и отправьте любой запрос.
+
 ## Лабораторная работа №1 — Требования
 
 - [Техническое задание (Wiki)](https://github.com/KirillS997/workout-tracker-srs/wiki/Техническое-задание)
@@ -100,3 +116,11 @@
 - [Use Case диаграмма](docs/use_case/use_case_diagram.png)
 - [Диаграммы последовательности](docs/behavior/sequence)
 - [Pull Request с диаграммами](https://github.com/KirillS997/workout-tracker-srs/pull/33)
+
+## Лабораторная работа №6 — Тестирование API
+
+- [Тестирование API (Wiki)](https://github.com/KirillS997/workout-tracker-srs/wiki/Тестирование-API)
+- [Документация API](docs/api/README.md)
+- [Коллекция Postman](postman/WorkoutTracker_API_Collection.json) и [окружение](postman/WorkoutTracker_Mock_Environment.json)
+- [Mock-сервер](https://cdac05ed-2be4-491e-8db9-9a7f33283ab7.mock.pstmn.io/workouts?status=planned)
+- [Pull Request с коллекцией и документацией](https://github.com/KirillS997/workout-tracker-srs/pull/34)
