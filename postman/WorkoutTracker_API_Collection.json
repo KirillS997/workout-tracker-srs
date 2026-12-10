@@ -1,23 +1,14 @@
 {
 	"info": {
+		"_postman_id": "42aba7c2-33ca-4cd5-87dc-c37394da2c0f",
 		"name": "WorkoutTracker API",
 		"description": "Коллекция для тестирования API приложения «Трекер тренировок»: авторизация, планирование тренировок (workouts) и справочник упражнений.\n\nБэкенда у приложения пока нет, поэтому запросы отправляются на Postman Mock Server, который возвращает сохранённые примеры (Examples). Какой пример вернуть, сервер выбирает по методу, пути и значению query-параметра.\n\nПеред запуском выберите окружение «WorkoutTracker Mock» с переменной `base_url`.",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-	},
-	"auth": {
-		"type": "bearer",
-		"bearer": [
-			{
-				"key": "token",
-				"value": "{{auth_token}}",
-				"type": "string"
-			}
-		]
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "60817620"
 	},
 	"item": [
 		{
 			"name": "Authentication",
-			"description": "Запросы авторизации: вход пользователя и получение токена.",
 			"item": [
 				{
 					"name": "Login",
@@ -52,6 +43,9 @@
 						}
 					],
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [
 							{
@@ -59,6 +53,15 @@
 								"value": "application/json"
 							}
 						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"kirill_sayko\",\n  \"password\": \"demo_password_123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
 						"url": {
 							"raw": "{{base_url}}/auth/login?username=kirill_sayko",
 							"host": [
@@ -75,18 +78,6 @@
 								}
 							]
 						},
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"username\": \"kirill_sayko\",\n  \"password\": \"demo_password_123\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"auth": {
-							"type": "noauth"
-						},
 						"description": "Вход пользователя. При успехе возвращает токен, который тесты сохраняют в переменную окружения `auth_token`.\n\nПараметр `username` выбирает пример: `kirill_sayko` — успех (200), `unknown_user` — ошибка (401)."
 					},
 					"response": [
@@ -100,6 +91,15 @@
 										"value": "application/json"
 									}
 								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"username\": \"kirill_sayko\",\n  \"password\": \"demo_password_123\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
 								"url": {
 									"raw": "{{base_url}}/auth/login?username=kirill_sayko",
 									"host": [
@@ -115,15 +115,6 @@
 											"value": "kirill_sayko"
 										}
 									]
-								},
-								"body": {
-									"mode": "raw",
-									"raw": "{\n  \"username\": \"kirill_sayko\",\n  \"password\": \"demo_password_123\"\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
 								}
 							},
 							"status": "OK",
@@ -148,6 +139,15 @@
 										"value": "application/json"
 									}
 								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"username\": \"kirill_sayko\",\n  \"password\": \"demo_password_123\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
 								"url": {
 									"raw": "{{base_url}}/auth/login?username=unknown_user",
 									"host": [
@@ -163,15 +163,6 @@
 											"value": "unknown_user"
 										}
 									]
-								},
-								"body": {
-									"mode": "raw",
-									"raw": "{\n  \"username\": \"kirill_sayko\",\n  \"password\": \"demo_password_123\"\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
 								}
 							},
 							"status": "Unauthorized",
@@ -188,11 +179,11 @@
 						}
 					]
 				}
-			]
+			],
+			"description": "Запросы авторизации: вход пользователя и получение токена."
 		},
 		{
 			"name": "Workouts Management",
-			"description": "Работа с тренировками: список, создание, изменение и удаление.",
 			"item": [
 				{
 					"name": "Get All Workouts",
@@ -388,6 +379,15 @@
 								"value": "application/json"
 							}
 						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Legs\",\n  \"workout_date\": \"2026-12-15\",\n  \"exercise_ids\": [\n    9,\n    10,\n    13\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
 						"url": {
 							"raw": "{{base_url}}/workouts?name=Legs",
 							"host": [
@@ -403,15 +403,6 @@
 								}
 							]
 						},
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"name\": \"Legs\",\n  \"workout_date\": \"2026-12-15\",\n  \"exercise_ids\": [\n    9,\n    10,\n    13\n  ]\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"description": "Создание тренировки: название, дата и упражнения из справочника.\n\nПараметр `name` выбирает пример: `Legs` — тренировка создана (201), пустое значение — название не указано (400), `Chest` — тренировка с таким названием на эту дату уже есть (409)."
 					},
 					"response": [
@@ -425,6 +416,15 @@
 										"value": "application/json"
 									}
 								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Legs\",\n  \"workout_date\": \"2026-12-15\",\n  \"exercise_ids\": [\n    9,\n    10,\n    13\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
 								"url": {
 									"raw": "{{base_url}}/workouts?name=Legs",
 									"host": [
@@ -439,15 +439,6 @@
 											"value": "Legs"
 										}
 									]
-								},
-								"body": {
-									"mode": "raw",
-									"raw": "{\n  \"name\": \"Legs\",\n  \"workout_date\": \"2026-12-15\",\n  \"exercise_ids\": [\n    9,\n    10,\n    13\n  ]\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
 								}
 							},
 							"status": "Created",
@@ -472,6 +463,15 @@
 										"value": "application/json"
 									}
 								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Legs\",\n  \"workout_date\": \"2026-12-15\",\n  \"exercise_ids\": [\n    9,\n    10,\n    13\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
 								"url": {
 									"raw": "{{base_url}}/workouts?name=",
 									"host": [
@@ -486,15 +486,6 @@
 											"value": ""
 										}
 									]
-								},
-								"body": {
-									"mode": "raw",
-									"raw": "{\n  \"name\": \"Legs\",\n  \"workout_date\": \"2026-12-15\",\n  \"exercise_ids\": [\n    9,\n    10,\n    13\n  ]\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
 								}
 							},
 							"status": "Bad Request",
@@ -519,6 +510,15 @@
 										"value": "application/json"
 									}
 								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Legs\",\n  \"workout_date\": \"2026-12-15\",\n  \"exercise_ids\": [\n    9,\n    10,\n    13\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
 								"url": {
 									"raw": "{{base_url}}/workouts?name=Chest",
 									"host": [
@@ -533,15 +533,6 @@
 											"value": "Chest"
 										}
 									]
-								},
-								"body": {
-									"mode": "raw",
-									"raw": "{\n  \"name\": \"Legs\",\n  \"workout_date\": \"2026-12-15\",\n  \"exercise_ids\": [\n    9,\n    10,\n    13\n  ]\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
 								}
 							},
 							"status": "Conflict",
@@ -587,6 +578,15 @@
 								"value": "application/json"
 							}
 						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Ноги и плечи (тяжёлая)\",\n  \"workout_date\": \"2026-12-13\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
 						"url": {
 							"raw": "{{base_url}}/workouts/?id=1",
 							"host": [
@@ -603,15 +603,6 @@
 								}
 							]
 						},
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"name\": \"Ноги и плечи (тяжёлая)\",\n  \"workout_date\": \"2026-12-13\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"description": "Изменение названия и даты тренировки.\n\nПараметр `id`: `1` — тренировка обновлена (200), `999` — тренировка не найдена (404)."
 					},
 					"response": [
@@ -625,6 +616,15 @@
 										"value": "application/json"
 									}
 								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Ноги и плечи (тяжёлая)\",\n  \"workout_date\": \"2026-12-13\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
 								"url": {
 									"raw": "{{base_url}}/workouts/?id=1",
 									"host": [
@@ -640,15 +640,6 @@
 											"value": "1"
 										}
 									]
-								},
-								"body": {
-									"mode": "raw",
-									"raw": "{\n  \"name\": \"Ноги и плечи (тяжёлая)\",\n  \"workout_date\": \"2026-12-13\"\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
 								}
 							},
 							"status": "OK",
@@ -673,6 +664,15 @@
 										"value": "application/json"
 									}
 								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Ноги и плечи (тяжёлая)\",\n  \"workout_date\": \"2026-12-13\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
 								"url": {
 									"raw": "{{base_url}}/workouts/?id=999",
 									"host": [
@@ -688,15 +688,6 @@
 											"value": "999"
 										}
 									]
-								},
-								"body": {
-									"mode": "raw",
-									"raw": "{\n  \"name\": \"Ноги и плечи (тяжёлая)\",\n  \"workout_date\": \"2026-12-13\"\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
 								}
 							},
 							"status": "Not Found",
@@ -826,11 +817,11 @@
 						}
 					]
 				}
-			]
+			],
+			"description": "Работа с тренировками: список, создание, изменение и удаление."
 		},
 		{
 			"name": "Exercises",
-			"description": "Справочник упражнений по группам мышц.",
 			"item": [
 				{
 					"name": "Get Exercises",
@@ -985,7 +976,18 @@
 						}
 					]
 				}
-			]
+			],
+			"description": "Справочник упражнений по группам мышц."
 		}
-	]
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{auth_token}}",
+				"type": "string"
+			}
+		]
+	}
 }
